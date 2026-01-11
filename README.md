@@ -1,73 +1,126 @@
-# React + TypeScript + Vite
+# 🧩 Dynamic Filter System (Frontend Developer Assessment)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A reusable, type-safe **dynamic filtering system** built using **React 18 + TypeScript**.  
+This project demonstrates scalable component architecture, client-side filtering logic, and real-world UI patterns.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Live Demo
+(https://dynamic-filter-system-971oo0aea-someshjangid21s-projects.vercel.app/)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📌 Features
 
-## Expanding the ESLint configuration
+### Dynamic Filter Builder
+- Add multiple filter conditions
+- Remove individual filters
+- Dynamic operator selection based on field type
+- Context-aware input rendering
+- Real-time table updates
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Multi-Type Filter Support
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Field Type | Operators | Input |
+|-----------|----------|-------|
+| Text | Equals, Contains, Starts With, Ends With, Does Not Contain | Text input |
+| Number | Equals, >, <, ≥, ≤ | Number input |
+| Date | Between | Date range picker |
+| Currency | Between | Min / Max inputs |
+| Single Select | Is, Is Not | Dropdown |
+| Multi Select | In, Not In | Multi-select dropdown |
+| Boolean | Is | Checkbox |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🧠 Filtering Logic
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- AND logic between different filters
+- OR logic within multi-select filters
+- Case-insensitive string matching
+- Numeric and date range filtering
+- Array filtering (`IN / NOT IN`)
+- Nested object filtering using dot notation  
+  Example: `address.city`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🏗️ Project Structure
+
+src/
+├── components/
+│ ├── filters/
+│ │ ├── FilterBuilder.tsx
+│ │ └── FilterRow.tsx
+│ └── table/
+│ └── DataTable.tsx
+│
+├── filtering/
+│ ├── applyFilters.ts
+│ ├── fields.ts
+│ └── operators.ts
+│
+├── data/
+│ └── employees.json
+│
+├── types/
+│ └── filters.ts
+│
+├── App.tsx
+└── main.tsx
+
+
+---
+
+## 🧩 Key Design Decisions
+
+### Type Safety
+- Strong TypeScript types for:
+  - Filter conditions
+  - Field definitions
+  - Operators
+
+### Reusable Architecture
+- `FilterBuilder` manages filter state
+- `FilterRow` renders dynamic filter UI
+- `DataTable` displays filtered data
+
+### Dynamic Input Rendering
+Inputs are rendered based on selected field type:
+- Text → TextField
+- Date / Currency → Range inputs
+- Multi Select → Checkbox dropdown
+- Boolean → Toggle / Checkbox
+
+---
+
+## 📊 Sample Data
+
+The project uses a local JSON dataset with **50+ records**, including:
+- Text fields
+- Numbers
+- Dates
+- Booleans
+- Arrays
+- Nested objects
+
+Example:
+```json
+{
+  "name": "Angela Turner",
+  "salary": 94000,
+  "skills": ["Wireframing", "User Testing"],
+  "address": {
+    "city": "Boulder",
+    "state": "CO"
+  }
+}
+
+
+👨‍💻 Author
+
+Somesh Jangid
+Frontend Developer
+Email: someshjangid066@gmail.com
+
+GitHub: https://github.com/SOMESH-JANGID-21
